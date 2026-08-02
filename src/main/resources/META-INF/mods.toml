@@ -1,0 +1,42 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "CC0-1.0"
+
+[[mods]]
+modId = "syncmatica"
+version = "${version}"
+displayName = "Syncmatica"
+displayURL = "https://github.com/sakura-ryoko/syncmatica"
+logoFile = "assets/syncmatica/icon/logo.png"
+authors = "nnnik, samipourquoi, sakura-ryoko"
+description = '''
+Server-wide shared litematics for Forge and Forgematica.
+'''
+
+[[dependencies.syncmatica]]
+modId = "forge"
+mandatory = true
+versionRange = "[47,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.syncmatica]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.syncmatica]]
+modId = "forgematica"
+mandatory = true
+versionRange = "[0.1.13-mc1.20.1]"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[dependencies.syncmatica]]
+modId = "mafglib"
+mandatory = true
+versionRange = "[0.1.13-mc1.20.1]"
+ordering = "AFTER"
+side = "CLIENT"

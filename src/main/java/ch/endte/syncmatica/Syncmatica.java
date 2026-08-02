@@ -3,6 +3,7 @@ package ch.endte.syncmatica;
 import ch.endte.syncmatica.communication.CommunicationManager;
 import ch.endte.syncmatica.mixin_actor.ActorClientPlayNetworkHandler;
 import net.minecraft.util.Identifier;
+import net.minecraftforge.fml.common.Mod;
 
 import java.io.File;
 import java.util.HashMap;
@@ -11,6 +12,7 @@ import java.util.UUID;
 
 // could probably turn this into a singleton
 
+@Mod(Syncmatica.MOD_ID)
 public class Syncmatica {
 
     public static final String VERSION = "0.3.11";
@@ -92,7 +94,7 @@ public class Syncmatica {
         contexts = null;
     }
 
-    protected Syncmatica() {
+    public Syncmatica() {
 
     }
 

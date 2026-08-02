@@ -1,67 +1,51 @@
-# Syncmatica
+# Syncmatica for Forge 1.20.1
 
-Syncmatica is a mod which aims to mod into litematica so that schematics and their placements can be easily shared.
+Syncmatica shares Litematica placements and schematic files between players on a server. This branch ports Syncmatica 0.3.11 to Minecraft Forge 1.20.1 while retaining the original protocol and storage behavior.
 
-### Notice Please use with caution
-
-Syncmatica is a mod that gives its users a lot of power and can have consequences for the server. Only use this mod if
-you feel confident that your users won't abuse it too heavily.
-
-## Setup
-
-Syncmatica is a mod for both Minecraft client and server.
-The mod works for Minecraft 1.18+. It's made for [Minecraft Fabric](https://fabricmc.net/). It relies
-on [litematica and malilib](https://masa.dy.fi/mcmods/client_mods/) to provide all client features. Please make sure to
-update litematica, malilib and other potentially conflicting mods like Multiconnect before making a bug report about
-Syncmaticas functionality :)
-
-Use [v0.3.11-1.18.2](https://github.com/End-Tech/syncmatica/releases/tag/v0.3.11-1.18.2) for 1.18 or 1.19. 
-Use [v0.3.11-1.20.1](https://github.com/End-Tech/syncmatica/releases/tag/v0.3.11-1.20.1) for 1.20+.
+## Requirements
 
 ### Client
 
-You first need to install fabric and add the litematica and malilib mods to your client. The next step is to move the
-Syncmatica mod file to the mod folder. Now you are ready to go.
+- Minecraft 1.20.1
+- Forge 47.x
+- Syncmatica
+- Forgematica 0.1.13-mc1.20.1
+- MaFgLib 0.1.13-mc1.20.1
 
-Versions as old as v0.0.0-dev.20210106.181551 appear to cause issues due to a field renaming or not existing or being
-invisible. If you have versions as old as that you will have to update or Syncmatica may not function properly.
+Forgematica and MaFgLib are client-only requirements. Their exact versions are declared deliberately because the integration uses their GUI and placement classes directly.
 
-### Server
+### Dedicated server
 
-For the server you only need to install fabric and put Syncmatic in the mods folder, and you are good to go.
+- Minecraft 1.20.1
+- Forge 47.x
+- Syncmatica
 
-After running the mod once it will create a configuration file that you can use to configure the mod as you please.
-See [Config Doku](https://github.com/End-Tech/syncmatica/blob/master/CONFIG.md) for more information.
+Forgematica and MaFgLib must not be installed solely for Syncmatica on a dedicated server.
 
 ## Usage
 
-Once installed on your client, you can join every server normally. For servers which have Syncmatica installed you will
-get access to a few extra buttons. 2 of them are in the main menu and allow you to see the placements that are shared on
-the server and download them. Another is in your schematic placement overview and allows you to share your own
-litematics with the server.
+When both the client and server have Syncmatica installed, Forgematica gains controls for sharing, downloading, and updating synchronized placements. Clients can still connect normally to servers without Syncmatica, but synchronized placement controls are unavailable there.
 
-You need to be in the same dimension as a syncmatic to load it.
+Shared server files are stored under `syncmatics`. Downloaded client files are stored under `schematics/sync`.
 
-To modify a placement just unlock a placement on your client. Lock it again after making changes to share the changes
-with everyone.
+Only run Syncmatica on servers where trusted users are allowed to upload schematic data. Server owners should review the quota configuration before broad deployment.
 
-## Project Status & Road Map
-v0.3.11 is a compatability fix with 
+## Building
 
-v0.3.10 is a quick hotfix for compatability issues with pca and other masa mods.
+Use Java 17 and run:
 
-v0.3.9 better chinese translation adds minor fixes and compatability with 1.20
-This was mostly done by other people. I want to thank them for their work. A thanks here to kpzip, whitecat346 and s-yh-china. (Especially kpzip <3)
-We drop compatability with 1.17 and 1.16 since it doesn't compile anymore and I do not feel like fixing that
-If you  play 1.16 feel free to drop by in the discord to let me know.
+```powershell
+.\gradlew.bat clean build --no-daemon
+```
 
-I have also seen that many servers have a problem with the amount of syncmatics that are persistently shared. 
-The ownership is a pre-requirement for the change that is supposed to fix this.
-Adding a better fix for this is also on the roadmap, but I'm debating the priority since I don't get any feedback like this anymore.
+The distributable JAR is written to `build/libs/syncmatica-1.20.1-0.3.11-forge.jar`.
 
-The MaterialGatherings button is supposed, to aid with collecting the materials as a group. It should synchronize and
-simplify the collection of material across the server. As of now it does nothing.
+## Port details
 
-## Contact
+The port is based on upstream commit `3d65fa4` (`1.20.1`). It replaces Fabric metadata with Forge metadata, registers the mod through Forge, and preserves the original Mixin-based networking and lifecycle integration. See [docs/PORTING.md](docs/PORTING.md) for the exact technical scope and validation record.
 
-Feel free to join me on [Discord](https://discord.gg/6NPDVNMZ3T) for more information and help on the mod.
+## Credits and license
+
+Syncmatica was created by nnnik and samipourquoi and is maintained by sakura-ryoko. The original project is available at <https://github.com/sakura-ryoko/syncmatica>.
+
+This port remains available under CC0-1.0. Forgematica and MaFgLib are separate LGPLv3 projects and are not bundled in the output JAR.
