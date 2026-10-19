@@ -42,7 +42,7 @@ The distributable JAR is written to `build/libs/syncmatica-1.20.1-0.3.11-forge.j
 
 ## Port details
 
-The port is based on upstream commit `3d65fa4` (`1.20.1`). It replaces Fabric metadata with Forge metadata, registers the mod through Forge, and preserves the original Mixin-based networking and lifecycle integration. See [docs/PORTING.md](docs/PORTING.md) for the exact technical scope and validation record.
+The port is based on upstream commit `3d65fa4` (`1.20.1`). It replaces Fabric metadata with Forge metadata, registers the mod through Forge, and preserves the original Mixin-based networking and lifecycle integration.
 
 ## Credits and license
 
